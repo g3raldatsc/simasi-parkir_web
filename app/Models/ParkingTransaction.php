@@ -53,14 +53,25 @@ class ParkingTransaction extends Model
         return $this->exited_at === null;
     }
 
-    // Lama parkir, misalnya "2 jam 10 menit". Untuk transaksi aktif dihitung sampai sekarang.
+    // Mengubah menit menjadi teks: 45 -> "45 menit", 60 -> "1 jam", 229 -> "3 jam 49 menit"
+    public static function formatDuration(int $menit): string
+    {
+        $menit = max(0, $menit);
+        $jam   = intdiv($menit, 60);
+        $sisa  = $menit % 60;
+
+        if ($jam === 0) {
+            return "{$sisa} menit";
+        }
+
+        return $sisa === 0 ? "{$jam} jam" : "{$jam} jam {$sisa} menit";
+    }
+
+    // Lama parkir. Untuk transaksi aktif dihitung sampai sekarang.
     protected function duration(): Attribute
     {
-        return Attribute::get(function () {
-            $menit = max(0, (int) floor($this->entered_at->diffInMinutes($this->exited_at ?? now())));
-            $jam   = intdiv($menit, 60);
-
-            return $jam > 0 ? "{$jam} jam " . ($menit % 60) . ' menit' : "{$menit} menit";
-        });
+        return Attribute::get(fn () => self::formatDuration(
+            (int) floor($this->entered_at->diffInMinutes($this->exited_at ?? now()))
+        ));
     }
 }

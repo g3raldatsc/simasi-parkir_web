@@ -12,9 +12,52 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use App\Models\Block;
+use Illuminate\Http\Request;
 
 class ParkingController extends Controller
 {
+    // ------------------------------------------------------------------
+    //  Daftar kendaraan yang sedang terparkir
+    // ------------------------------------------------------------------
+
+    public function index(Request $request): View
+    {
+        $blokId = $request->integer('blok');
+        $urut   = $request->query('urut', 'terlama');
+
+        $aktif = ParkingTransaction::active()
+            ->with(['vehicle', 'slot.block', 'entryUser'])
+            ->when($blokId, fn ($q) => $q->whereHas('slot', fn ($s) => $s->where('block_id', $blokId)))
+            ->get();
+
+        // Paling banyak sejumlah slot (58 baris), jadi diurutkan di memori tanpa paginasi
+        $aktif = (match ($urut) {
+            'terbaru' => $aktif->sortByDesc('entered_at'),
+            'plat'    => $aktif->sortBy(fn ($t) => $t->vehicle->plate_number),
+            'slot'    => $aktif->sortBy(fn ($t) => [$t->slot->block->code, $t->slot->number]),
+            default   => $aktif->sortBy('entered_at'),
+        })->values();
+
+        $menit = $aktif->map(fn ($t) => max(0, (int) floor($t->entered_at->diffInMinutes(now()))));
+
+        return view('parking.index', [
+            'aktif'     => $aktif,
+            'ringkasan' => [
+                'total'      => $aktif->count(),
+                'kosong'     => Slot::available()->count(),
+                'rata_menit' => $menit->isEmpty() ? null : (int) round($menit->avg()),
+                'terlama'    => $aktif->sortBy('entered_at')->first(),
+            ],
+            'perBlok'   => $aktif->groupBy(fn ($t) => $t->slot->block->code)
+                                 ->map(fn ($g) => $g->count())
+                                 ->sortKeys(),
+            'blocks'    => Block::orderBy('code')->get(),
+            'blokId'    => $blokId,
+            'urut'      => $urut,
+        ]);
+    }
+
     // ------------------------------------------------------------------
     //  Kendaraan masuk
     // ------------------------------------------------------------------
