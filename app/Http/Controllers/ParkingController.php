@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EntryRequest;
+use App\Http\Requests\ExitRequest;
 use App\Models\ParkingTransaction;
 use App\Models\Slot;
 use App\Models\Vehicle;
@@ -14,6 +15,10 @@ use Illuminate\View\View;
 
 class ParkingController extends Controller
 {
+    // ------------------------------------------------------------------
+    //  Kendaraan masuk
+    // ------------------------------------------------------------------
+
     // Langkah 1: formulir plat
     public function entryForm(): View
     {
@@ -99,6 +104,78 @@ class ParkingController extends Controller
 
         return redirect()->route('parking.entry')
             ->with('success', "Kendaraan {$plat} tercatat parkir di slot {$hasil->slot->label}.");
+    }
+
+    // ------------------------------------------------------------------
+    //  Kendaraan keluar
+    // ------------------------------------------------------------------
+
+    // Langkah 1: formulir plat dan daftar kendaraan yang sedang parkir
+    public function exitForm(): View
+    {
+        return view('parking.exit', [
+            'aktif' => ParkingTransaction::active()
+                ->with(['vehicle', 'slot.block'])
+                ->orderBy('entered_at')
+                ->get(),
+        ]);
+    }
+
+    // Langkah 2: ringkasan transaksi aktif. Belum ada data yang diubah.
+    public function findExit(ExitRequest $request): View|RedirectResponse
+    {
+        $trx = ParkingTransaction::active()
+            ->whereHas('vehicle', fn ($q) => $q->where('plate_number', $request->validated('plate_number')))
+            ->with(['vehicle', 'slot.block', 'slot.mapCell', 'entryUser'])
+            ->first();
+
+        if ($trx === null) {
+            return redirect()->route('parking.exit')
+                ->with('error', 'Kendaraan tersebut sudah tidak tercatat parkir.');
+        }
+
+        return view('parking.exit-confirm', ['trx' => $trx]);
+    }
+
+    // Langkah 3: konfirmasi. Transaksi ditutup, slot otomatis kosong.
+    public function storeExit(ExitRequest $request): RedirectResponse
+    {
+        $plat = $request->validated('plate_number');
+
+        $trx = DB::transaction(function () use ($plat, $request) {
+            $kendaraan = Vehicle::where('plate_number', $plat)->first();
+
+            if ($kendaraan === null) {
+                return null;
+            }
+
+            // Kunci transaksi aktif: dua petugas tidak dapat menutup transaksi yang sama dua kali
+            $aktif = ParkingTransaction::active()
+                ->where('vehicle_id', $kendaraan->id)
+                ->lockForUpdate()
+                ->first();
+
+            if ($aktif === null) {
+                return null;
+            }
+
+            $aktif->update([
+                'exited_at'    => now(),
+                'exit_user_id' => $request->user()->id,
+            ]);
+
+            return $aktif;
+        }, 3);
+
+        if ($trx === null) {
+            return redirect()->route('parking.exit')
+                ->with('error', "Kendaraan {$plat} sudah tidak tercatat parkir. Mungkin sudah dicatat keluar oleh petugas lain.");
+        }
+
+        $trx->load('slot.block');
+
+        return redirect()->route('parking.exit')
+            ->with('success', "Kendaraan {$plat} keluar dari slot {$trx->slot->label} setelah parkir {$trx->duration}. Slot {$trx->slot->label} kini kosong.");
     }
 
     // ------------------------------------------------------------------
