@@ -42,7 +42,7 @@
                 @forelse ($vehicles as $v)
                     <tr>
                         <td>{{ $vehicles->firstItem() + $loop->index }}</td>
-                        <td class="font-monospace fw-semibold">{{ $v->plate_number }}</td>
+                        <td><span class="plate">{{ $v->plate_number }}</span></td>
                         <td>{{ $v->owner_name ?? '-' }}</td>
                         <td>
                             @if ($v->relationLoaded('activeTransaction'))

@@ -5,67 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel') | SIMASI-PARKIR</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ asset('css/simasi.css') }}" rel="stylesheet">
+    @include('partials.assets-head')
     @stack('styles')
 </head>
-<body class="bg-body-tertiary">
+<body>
+<div class="app-shell">
 
-    <nav class="navbar bg-primary sticky-top" data-bs-theme="dark">
-        <div class="container-fluid">
-            <button class="navbar-toggler d-lg-none me-2" type="button" data-bs-toggle="offcanvas"
+    <aside class="app-sidebar" data-bs-theme="dark">
+        <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebarMenu" aria-label="Menu utama">
+            <div class="offcanvas-header">
+                <a href="{{ url('/') }}" class="text-decoration-none"><x-logo variant="light" /></a>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                        data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
+            </div>
+            <div class="sidebar-brand d-none d-lg-block">
+                <a href="{{ url('/') }}" class="text-decoration-none"><x-logo variant="light" :size="38" /></a>
+            </div>
+            <div class="offcanvas-body">
+                @include('partials.sidebar')
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <button class="btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
                     data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Buka menu">
-                <span class="navbar-toggler-icon"></span>
+                <i class="bi bi-list fs-4"></i>
             </button>
 
-            <a class="navbar-brand fw-semibold me-auto" href="{{ url('/') }}">
-                <i class="bi bi-p-square-fill me-1"></i>SIMASI-PARKIR
-            </a>
+            <div class="topbar-date d-none d-md-flex">
+                <i class="bi bi-calendar3"></i>{{ now()->locale('id')->translatedFormat('l, j F Y') }}
+            </div>
 
             @auth
-                <div class="dropdown">
-                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}
-                        <span class="badge text-bg-light ms-1">{{ ucfirst(auth()->user()->role) }}</span>
-                    </a>
+                <div class="dropdown ms-auto">
+                    <button class="user-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="d-none d-sm-block text-start lh-sm">
+                            <span class="d-block fw-semibold small">{{ auth()->user()->name }}</span>
+                            <span class="d-block text-body-secondary" style="font-size: .75rem">{{ ucfirst(auth()->user()->role) }}</span>
+                        </span>
+                    </button>
                     <ul class="dropdown-menu dropdown-menu-end">
+                        <li><h6 class="dropdown-header text-truncate" style="max-width: 240px">{{ auth()->user()->email }}</h6></li>
+                        <li><a class="dropdown-item" href="{{ url('/peta') }}"><i class="bi bi-map me-2"></i>Peta publik</a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li>
                             <form method="POST" action="{{ url('/logout') }}">
                                 @csrf
-                                <button type="submit" class="dropdown-item">
+                                <button type="submit" class="dropdown-item text-danger">
                                     <i class="bi bi-box-arrow-right me-2"></i>Keluar
                                 </button>
                             </form>
                         </li>
                     </ul>
                 </div>
-            @else
-                <a class="btn btn-light btn-sm" href="{{ url('/login') }}">Login</a>
             @endauth
-        </div>
-    </nav>
+        </header>
 
-    <div class="d-lg-flex">
-        <aside class="sidebar" data-bs-theme="dark">
-            <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarLabel">
-                <div class="offcanvas-header border-bottom">
-                    <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
-                            data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
-                </div>
-                <div class="offcanvas-body d-block p-0">
-                    @include('partials.sidebar')
-                </div>
-            </div>
-        </aside>
-
-        <main class="flex-grow-1 p-3 p-lg-4 overflow-x-hidden">
+        <main class="app-content">
             @hasSection('heading')
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <h1 class="h4 mb-0">@yield('heading')</h1>
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">@yield('heading')</h1>
+                        @hasSection('subheading')
+                            <p class="page-sub">@yield('subheading')</p>
+                        @endif
+                    </div>
                     <div>@yield('actions')</div>
                 </div>
             @endif
@@ -74,10 +81,9 @@
             @yield('content')
         </main>
     </div>
+</div>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('js/simasi.js') }}"></script>
-    @stack('scripts')
+@include('partials.assets-foot')
+@stack('scripts')
 </body>
 </html>
