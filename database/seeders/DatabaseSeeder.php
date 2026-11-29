@@ -14,7 +14,8 @@ class DatabaseSeeder extends Seeder
             BlockSeeder::class,
             MapCellSeeder::class,
             SlotSeeder::class,
-            // Siappaun nanti tambahkan: DemoTransactionSeeder
+            DemoTransactionSeeder::class // done yah demotransaction
+            // Kalau nanti ingin database benar-benar kosong untuk demo, beri tanda // pada baris itu lalu jalankan migrate:fresh --seed
         ]);
     }
 }
