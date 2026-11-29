@@ -1,13 +1,17 @@
 <?php
 
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 // Modul Anggota 4: beranda, pencarian plat, peta, kendaraan, laporan okupansi
 
-// SEMENTARA: Anggota 4 akan mengganti beranda ini dengan halaman pencarian plat.
-Route::view('/', 'home')->name('home');
+// Beranda dan pencarian plat (publik)
+Route::get('/', [SearchController::class, 'index'])->name('home');
+Route::get('/cari', [SearchController::class, 'search'])
+    ->middleware('throttle:10,1')          // maksimal 10 pencarian per menit per IP
+    ->name('search');
 
 // Peta ketersediaan slot (publik)
 Route::get('/peta', [MapController::class, 'show'])->name('map');

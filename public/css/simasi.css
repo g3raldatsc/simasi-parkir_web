@@ -508,3 +508,32 @@ a { text-underline-offset: 3px; }
     .print-table tr { break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
 }
+
+/* 13. Beranda pencarian ----------------------------------- */
+.home-hero { padding: 0.5rem 0 1.5rem; }
+.home-title {
+    max-width: 18ch;
+    margin: 0 auto;
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.12;
+}
+.home-lead {
+    max-width: 54ch;
+    margin: 1rem auto 0;
+    color: var(--sp-muted);
+    font-size: 1.05rem;
+}
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 580px;
+    margin: 1.75rem auto 0;
+}
+@media (min-width: 576px) {
+    .search-box { flex-direction: row; }
+    .search-box .form-control { flex: 1 1 auto; }
+}
+.stat-row { display: flex; gap: 2rem; }
+.stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1; }
