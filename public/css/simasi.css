@@ -6,7 +6,7 @@
    Warna dan ukuran utama semuanya ada di blok :root berikut.
    ========================================================== */
 
-/* 1. Token ------------------------------------------------ */
+/* 1. Token ----------- */
 :root,
 [data-bs-theme="light"] {
     color-scheme: light;
@@ -61,14 +61,14 @@
     --bs-focus-ring-color: rgba(67, 56, 202, 0.25);
 }
 
-/* 2. Dasar ------------------------------------------------ */
+/* 2. Dasar ----------- */
 body { -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.015em; }
 a { text-underline-offset: 3px; }
 ::selection { background: var(--sp-accent-soft); color: var(--sp-ink); }
 .text-accent { color: var(--sp-accent) !important; }
 
-/* 3. Tombol ----------------------------------------------- */
+/* 3. Tombol ---------- */
 .btn { font-weight: 600; }
 .btn-pill { border-radius: 999px; }
 
@@ -120,7 +120,7 @@ a { text-underline-offset: 3px; }
 }
 .btn-icon:hover { background: var(--sp-primary-soft); }
 
-/* 4. Formulir --------------------------------------------- */
+/* 4. Formulir -------- */
 .form-label { font-weight: 600; font-size: 0.875rem; }
 .form-control:focus,
 .form-select:focus {
@@ -171,7 +171,7 @@ a { text-underline-offset: 3px; }
 .badge.text-bg-warning   { background-color: var(--sp-accent-soft) !important; color: #92400e !important; }
 .badge.text-bg-info      { background-color: #e0f2fe !important; color: #075985 !important; }
 
-/* 6. Komponen lain ---------------------------------------- */
+/* 6. Komponen lain --- */
 .alert { --bs-alert-border-radius: 12px; font-weight: 500; }
 
 .pagination {
@@ -213,7 +213,7 @@ a { text-underline-offset: 3px; }
     letter-spacing: 0.1em;
 }
 
-/* 7. Merek ------------------------------------------------ */
+/* 7. Merek ----------- */
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; line-height: 1; }
 .brand-mark { display: block; flex-shrink: 0; }
 .brand-word { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; }
@@ -222,7 +222,7 @@ a { text-underline-offset: 3px; }
 .brand-light .brand-word b { color: #fff; }
 .brand-light .brand-word span { color: #a5b4fc; }
 
-/* 8. Halaman publik --------------------------------------- */
+/* 8. Halaman publik -- */
 .pub-nav {
     background: rgba(255, 255, 255, 0.88);
     -webkit-backdrop-filter: saturate(1.4) blur(10px);
@@ -338,8 +338,7 @@ a { text-underline-offset: 3px; }
 .side-link:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
 .side-link.active {
     color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: inset 3px 0 0 var(--sp-accent);
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .page-head {
@@ -353,7 +352,7 @@ a { text-underline-offset: 3px; }
 .page-title { margin: 0; font-size: 1.6rem; font-weight: 800; }
 .page-sub { margin: 0.25rem 0 0; color: var(--sp-muted); }
 
-/* 10. Halaman login --------------------------------------- */
+/* 10. Halaman login -- */
 .auth-wrap { display: grid; grid-template-columns: 1fr; min-height: 100vh; background: #fff; }
 @media (min-width: 992px) { .auth-wrap { grid-template-columns: 1.05fr 1fr; } }
 
@@ -406,4 +405,50 @@ a { text-underline-offset: 3px; }
     background: var(--sp-primary-soft);
     border: 1px dashed #c7cdfa;
     border-radius: 12px;
+}
+
+/* 11. Kendaraan masuk  */
+.plate-input {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.slot-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    padding: 0.35rem 1rem;
+    color: var(--sp-primary);
+    background: var(--sp-primary-soft);
+    border-radius: 14px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.route-steps { margin: 0; padding: 0; list-style: none; counter-reset: langkah; }
+.route-steps li {
+    position: relative;
+    padding: 0.45rem 0 0.45rem 2.5rem;
+    counter-increment: langkah;
+}
+.route-steps li::before {
+    content: counter(langkah);
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    color: #fff;
+    background: var(--sp-primary);
+    border-radius: 50%;
+    font-size: 0.78rem;
+    font-weight: 700;
 }

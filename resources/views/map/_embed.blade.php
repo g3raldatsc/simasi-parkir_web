@@ -19,6 +19,9 @@
         <span><i class="sm-swatch" style="background:repeating-linear-gradient(45deg,#e2e3e5,#e2e3e5 3px,#d3d6d8 3px,#d3d6d8 6px);border:1px solid #c4c8cb"></i>Nonaktif</span>
         <span><i class="sm-swatch" style="background:#0d6efd"></i>Gerbang</span>
         <span><i class="sm-swatch" style="background:#ced4da;border:1px solid #adb5bd"></i>Bangunan</span>
+        @if (! empty($showRoute))
+            <span><i class="sm-swatch" style="background:#9ec5fe;border:1px solid #6ea8fe"></i>Rute</span>
+        @endif
     </div>
     <div id="peta-waktu" class="small text-body-secondary"></div>
 </div>
@@ -32,10 +35,13 @@
             function muat() {
                 $.getJSON(url)
                     .done(function (data) {
-                        SimasiMap.render('#peta', data);
+                        // Halaman lain dapat menetapkan window.simasiMapOptions (rute, slot sorot)
+                        SimasiMap.render('#peta', data, window.simasiMapOptions || {});
+                        // Animasi rute hanya diputar sekali, tidak diulang setiap pembaruan
+                        if (window.simasiMapOptions) { window.simasiMapOptions.animate = false; }
+
                         $('#peta-memuat, #peta-galat').addClass('d-none');
                         $('#peta-waktu').text('Diperbarui pukul ' + data.updated_at);
-                        // Halaman lain dapat ikut memperbarui tampilannya
                         $(document).trigger('simasi:peta', [data]);
                     })
                     .fail(function () {
@@ -45,7 +51,6 @@
             }
 
             muat();
-            // Perbarui tiap 15 detik, kecuali tab sedang tidak dilihat
             setInterval(function () {
                 if (!document.hidden) { muat(); }
             }, 15000);
