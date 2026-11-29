@@ -1,0 +1,132 @@
+/* Gaya peta parkir SIMASI-PARKIR */
+
+.simasi-map {
+    --cols: 13;
+    --rows: 15;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 2px;
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+.sm-cell,
+.sm-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    line-height: 1;
+    font-weight: 600;
+    user-select: none;
+}
+
+.sm-cell {
+    aspect-ratio: 1 / 1;
+    font-size: clamp(6px, 1.5vw, 11px);
+}
+
+/* Jalan dan dinding */
+.sm-road {
+    background: #fff;
+    border: 1px solid #e9ecef;
+}
+.sm-wall {
+    background: #dee2e6;
+}
+
+/* Bangunan berlabel: Pos, Gudang, Gedung */
+.sm-block {
+    background: #ced4da;
+    color: #343a40;
+    border: 1px solid #adb5bd;
+    font-size: clamp(8px, 1.8vw, 13px);
+}
+
+/* Gerbang */
+.sm-gate {
+    background: #0d6efd;
+    color: #fff;
+    font-size: clamp(10px, 2.2vw, 18px);
+}
+
+/* Slot */
+.sm-available {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #a3cfbb;
+}
+.sm-occupied {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f1aeb5;
+}
+.sm-inactive {
+    background: repeating-linear-gradient(
+        45deg,
+        #e2e3e5,
+        #e2e3e5 4px,
+        #d3d6d8 4px,
+        #d3d6d8 8px
+    );
+    color: #6c757d;
+    border: 1px solid #c4c8cb;
+}
+.sm-clickable {
+    cursor: pointer;
+}
+.sm-clickable:hover {
+    filter: brightness(0.95);
+}
+
+/* Rute */
+.sm-road.sm-route {
+    background: #9ec5fe;
+    border-color: #6ea8fe;
+}
+.sm-slot.sm-route {
+    box-shadow: inset 0 0 0 2px #0d6efd;
+}
+.sm-gate.sm-route {
+    box-shadow: 0 0 0 2px #9ec5fe;
+}
+
+/* Slot yang disorot */
+.sm-selected {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #fd7e14;
+    animation: sm-pulse 1.4s infinite;
+}
+@keyframes sm-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(253, 126, 20, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(253, 126, 20, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sm-selected {
+        animation: none;
+    }
+}
+
+/* Legenda */
+.sm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+.sm-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    border-radius: 3px;
+}

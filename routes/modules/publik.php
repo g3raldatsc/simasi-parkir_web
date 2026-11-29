@@ -1,12 +1,19 @@
 <?php
 
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
-// Modul Sofyan: beranda, pencarian plat, peta, kendaraan, laporan okupansi
+// Modul Anggota 4: beranda, pencarian plat, peta, kendaraan, laporan okupansi
 
-// sementara doang ntar bakal diganti beranda ini dengan halaman pencarian plat.
+// SEMENTARA: Anggota 4 akan mengganti beranda ini dengan halaman pencarian plat.
 Route::view('/', 'home')->name('home');
+
+// Peta ketersediaan slot (publik)
+Route::get('/peta', [MapController::class, 'show'])->name('map');
+Route::get('/api/peta', [MapController::class, 'data'])
+    ->middleware('throttle:60,1')          // maksimal 60 permintaan per menit per IP
+    ->name('map.data');
 
 // Data kendaraan: dapat diakses petugas dan admin
 Route::middleware('auth')->group(function () {

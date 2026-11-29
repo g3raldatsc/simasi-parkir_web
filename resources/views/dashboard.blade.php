@@ -58,6 +58,13 @@
     </div>
 @endif
 
+<h2 class="h6 text-uppercase text-body-secondary mb-2">Peta Operasional</h2>
+<div class="card mb-4">
+    <div class="card-body">
+        @include('map._embed')
+    </div>
+</div>
+
 @if ($pengguna)
     <h2 class="h6 text-uppercase text-body-secondary mb-2">Pengguna Sistem</h2>
     <div class="row g-3">
