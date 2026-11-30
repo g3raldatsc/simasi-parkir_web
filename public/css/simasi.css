@@ -537,3 +537,14 @@ a { text-underline-offset: 3px; }
 }
 .stat-row { display: flex; gap: 2rem; }
 .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+
+/* 14. Laporan okupansi ------------------------------------ */
+.chart-box { position: relative; height: 300px; }
+.occ-bar { min-width: 150px; }
+
+@media print {
+    .app-sidebar, .app-topbar { display: none !important; }
+    .app-shell { display: block; }
+    .app-content { max-width: none; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; }
+}
