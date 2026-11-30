@@ -146,8 +146,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="9" class="text-center text-body-secondary py-4">
-                            Tidak ada transaksi yang cocok dengan filter ini.
+                        <td colspan="9" class="p-0">
+                            @include('partials.empty', [
+                                'icon'  => 'bi-funnel',
+                                'title' => 'Tidak ada transaksi yang cocok dengan filter',
+                                'text'  => 'Coba perluas rentang tanggal atau kosongkan filter lainnya.',
+                            ])
                         </td>
                     </tr>
                 @endforelse

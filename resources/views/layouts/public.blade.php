@@ -45,9 +45,19 @@
         </div>
     </nav>
 
+    @hasSection('hero')
+        @if (session()->hasAny(['success', 'error']))
+            <div class="container pt-3">@include('partials.alerts')</div>
+        @endif
+        @yield('hero')
+    @endif
+
     <main class="flex-grow-1 py-4 py-md-5">
         <div class="container">
-            @include('partials.alerts')
+            @hasSection('hero')
+            @else
+                @include('partials.alerts')
+            @endif
             @yield('content')
         </div>
     </main>
@@ -56,11 +66,11 @@
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <x-logo variant="light" :size="30" />
-                <div class="mt-2">Sistem Informasi Manajemen dan Navigasi Parkir Terpadu<br class="d-none d-md-inline"> Fasilkom Universitas Jember.</div>
+                <div class="mt-2">Sistem informasi manajemen dan navigasi parkir terpadu<br class="d-none d-md-inline"> Fasilkom Universitas Jember.</div>
             </div>
             <div class="text-md-end">
                 &copy; {{ date('Y') }} SIMASI-PARKIR<br>
-                Kelompok 04, Pemrograman Berbasis Website D
+                Proyek Pemrograman Berbasis Website, Informatika Unej
             </div>
         </div>
     </footer>

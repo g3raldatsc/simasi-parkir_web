@@ -2,28 +2,50 @@
 
 @section('title', 'Cari Lokasi Motor')
 
-@section('content')
-<section class="home-hero text-center">
-    <span class="badge text-bg-primary mb-3">Parkir Fasilkom Universitas Jember</span>
-    <h1 class="home-title">Lupa di mana motormu diparkir?</h1>
-    <p class="home-lead">
-        Masukkan nomor plat. Sistem menampilkan blok, nomor slot, dan rute dari gerbang menuju motormu.
-    </p>
+@section('hero')
+<section class="hero">
+    <picture class="hero-photo" aria-hidden="true">
+        <source media="(max-width: 767.98px)" srcset="{{ asset('img/fasilkom-hero-mobile.jpg') }}">
+        <img src="{{ asset('img/fasilkom-hero.jpg') }}" alt="" width="1920" height="1080"
+             fetchpriority="high" onerror="this.closest('picture').remove()">
+    </picture>
 
-    <form id="formCari" class="search-box" novalidate>
-        <label for="plat" class="visually-hidden">Nomor plat kendaraan</label>
-        <input type="text" id="plat" name="plat" maxlength="15" autocomplete="off" autofocus required
-               class="form-control form-control-lg plate-input" placeholder="B1234CD">
-        <button type="submit" class="btn btn-primary btn-lg px-4" id="btnCari">
-            <i class="bi bi-search me-2"></i>Cari motor
-        </button>
-    </form>
-    <p class="small text-body-secondary mt-2 mb-0">
-        Contoh: B1234CD. Spasi dan tanda hubung tidak berpengaruh.
-    </p>
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">Fakultas Ilmu Komputer, Universitas Jember</p>
+
+            <h1 class="hero-title">
+                <span class="hero-accent">Cari motormu.</span><br>
+                Ikuti rutenya.
+            </h1>
+            <p class="hero-lead">
+                Masukkan nomor plat untuk melihat blok dan slot motormu, lengkap dengan rute dari gerbang.
+                Slot yang masih kosong juga bisa dilihat di peta.
+            </p>
+
+            <form id="formCari" class="hero-search" novalidate>
+                <label for="plat" class="visually-hidden">Nomor plat kendaraan</label>
+                <input type="text" id="plat" name="plat" maxlength="15" autocomplete="off" required
+                       class="form-control form-control-lg plate-input" placeholder="B1234CD">
+                <button type="submit" class="btn btn-primary btn-lg btn-pill px-4" id="btnCari">
+                    <i class="bi bi-search me-2"></i>Cari motor
+                </button>
+            </form>
+            <p class="hero-hint">Contoh: B1234CD. Spasi dan tanda hubung tidak berpengaruh.</p>
+
+            <div class="hero-live">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span><strong id="stat-kosong">-</strong> slot kosong</span>
+                <span class="live-sep" aria-hidden="true"></span>
+                <span><strong id="stat-terisi">-</strong> terisi</span>
+            </div>
+        </div>
+    </div>
 </section>
+@endsection
 
-<div class="row g-4 mt-1">
+@section('content')
+<div class="row g-4" id="hasil-peta">
     <div class="col-lg-5">
         <div id="hasilCari" aria-live="polite">
 
@@ -84,22 +106,6 @@
 
             <div id="state-pesan" class="alert alert-warning d-none mb-0" role="alert"></div>
         </div>
-
-        <div class="card mt-3">
-            <div class="card-body">
-                <div class="small text-body-secondary mb-2">Ketersediaan slot saat ini</div>
-                <div class="stat-row">
-                    <div>
-                        <div class="stat-num text-success" id="stat-kosong">-</div>
-                        <div class="small text-body-secondary">Kosong</div>
-                    </div>
-                    <div>
-                        <div class="stat-num text-danger" id="stat-terisi">-</div>
-                        <div class="small text-body-secondary">Terisi</div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="col-lg-7">
@@ -110,6 +116,43 @@
         </div>
     </div>
 </div>
+
+<section class="mt-5 pt-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="role-item">
+                <div class="role-tag">Mahasiswa</div>
+                <h3>Tanpa akun, langsung cari.</h3>
+                <p>Masukkan nomor plat untuk melihat blok dan slot motormu. Peta menunjukkan slot yang masih kosong dan diperbarui otomatis.</p>
+                <a href="{{ route('map') }}" class="link-arrow">Lihat peta parkir <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="role-item">
+                <div class="role-tag">Petugas parkir</div>
+                <h3>Satu layar untuk masuk dan keluar.</h3>
+                <p>Sistem merekomendasikan slot kosong terdekat dari gerbang beserta rutenya. Petugas tinggal mengonfirmasi.</p>
+                @auth
+                    <a href="{{ route('parking.entry') }}" class="link-arrow">Catat kendaraan masuk <i class="bi bi-arrow-right ms-1"></i></a>
+                @else
+                    <a href="{{ route('login') }}" class="link-arrow">Login petugas <i class="bi bi-arrow-right ms-1"></i></a>
+                @endauth
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="role-item">
+                <div class="role-tag">Admin</div>
+                <h3>Data dan laporan di satu tempat.</h3>
+                <p>Kelola pengguna, blok, dan slot, lalu baca riwayat parkir serta okupansi tiap blok.</p>
+                @auth
+                    <a href="{{ route('dashboard') }}" class="link-arrow">Buka dashboard <i class="bi bi-arrow-right ms-1"></i></a>
+                @else
+                    <a href="{{ route('login') }}" class="link-arrow">Login admin <i class="bi bi-arrow-right ms-1"></i></a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</section>
 @endsection
 
 @push('scripts')
@@ -119,6 +162,7 @@
         var peta     = null;                       // data peta terakhir dari pembaruan otomatis
         var $btn     = $('#btnCari');
         var labelBtn = $btn.html();
+        var kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Hanya satu keadaan yang tampil pada satu waktu
         function tampilkan(id) {
@@ -148,7 +192,7 @@
             $('<li>').text('Tiba di slot ' + res.slot.code + '.').appendTo($daftar);
 
             tampilkan('state-found');
-            sorotPeta({ highlightSlotId: res.slot.id, route: res.route, animate: true });
+            sorotPeta({ highlightSlotId: res.slot.id, route: res.route, animate: !kurangGerak });
         }
 
         function tampilPesan(teks) {
@@ -157,7 +201,7 @@
             sorotPeta(null);
         }
 
-        // Pembaruan peta (tiap 15 detik) sekaligus memperbarui angka ketersediaan
+        // Pembaruan peta (tiap 15 detik) sekaligus memperbarui angka ketersediaan di hero
         $(document).on('simasi:peta', function (e, data) {
             peta = data;
             $('#stat-kosong').text(data.summary.available);
@@ -200,7 +244,10 @@
                 })
                 .always(function () {
                     $btn.prop('disabled', false).html(labelBtn);
-                    document.getElementById('hasilCari').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    document.getElementById('hasil-peta').scrollIntoView({
+                        behavior: kurangGerak ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
                 });
         });
     });

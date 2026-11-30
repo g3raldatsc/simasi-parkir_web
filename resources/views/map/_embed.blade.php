@@ -10,17 +10,17 @@
     <div class="spinner-border spinner-border-sm me-2" role="status"></div>Memuat peta...
 </div>
 
-<div id="peta" class="simasi-map" aria-label="Peta area parkir"></div>
+<div id="peta" class="simasi-map" aria-label="Peta area parkir. Gerbang masuk berada di bagian bawah peta."></div>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
     <div class="sm-legend">
-        <span><i class="sm-swatch" style="background:#d1e7dd;border:1px solid #a3cfbb"></i>Kosong</span>
-        <span><i class="sm-swatch" style="background:#f8d7da;border:1px solid #f1aeb5"></i>Terisi</span>
-        <span><i class="sm-swatch" style="background:repeating-linear-gradient(45deg,#e2e3e5,#e2e3e5 3px,#d3d6d8 3px,#d3d6d8 6px);border:1px solid #c4c8cb"></i>Nonaktif</span>
-        <span><i class="sm-swatch" style="background:#0d6efd"></i>Gerbang</span>
-        <span><i class="sm-swatch" style="background:#ced4da;border:1px solid #adb5bd"></i>Bangunan</span>
+        <span><i class="sm-sw sm-sw-free"></i>Kosong</span>
+        <span><i class="sm-sw sm-sw-busy"></i>Terisi</span>
+        <span><i class="sm-sw sm-sw-off"></i>Nonaktif</span>
+        <span><i class="sm-sw sm-sw-gate"></i>Gerbang</span>
+        <span><i class="sm-sw sm-sw-bld"></i>Bangunan</span>
         @if (! empty($showRoute))
-            <span><i class="sm-swatch" style="background:#9ec5fe;border:1px solid #6ea8fe"></i>Rute</span>
+            <span><i class="sm-sw sm-sw-route"></i>Rute</span>
         @endif
     </div>
     <div id="peta-waktu" class="small text-body-secondary"></div>
