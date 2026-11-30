@@ -1,11 +1,12 @@
 <?php
 
 use App\Http\Controllers\MapController;
+use App\Http\Controllers\OccupancyReportController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
-// Modul Anggota 4: beranda, pencarian plat, peta, kendaraan, laporan okupansi
+// Modul Gilang: beranda, pencarian plat, peta, kendaraan, laporan okupansi
 
 // Beranda dan pencarian plat (publik)
 Route::get('/', [SearchController::class, 'index'])->name('home');
@@ -25,4 +26,10 @@ Route::middleware('auth')->group(function () {
         ->parameters(['kendaraan' => 'vehicle'])
         ->names('vehicles')
         ->except('show');
+});
+
+// Laporan okupansi: khusus admin
+Route::middleware(['auth', 'role:admin'])->prefix('laporan')->group(function () {
+    Route::get('/okupansi', [OccupancyReportController::class, 'index'])->name('reports.occupancy');
+    Route::get('/okupansi/ekspor', [OccupancyReportController::class, 'export'])->name('reports.occupancy.export');
 });
