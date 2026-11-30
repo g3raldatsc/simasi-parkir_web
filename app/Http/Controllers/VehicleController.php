@@ -3,12 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\VehicleRequest;
-use App\Models\ParkingTransaction;
 use App\Models\Vehicle;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class VehicleController extends Controller
@@ -19,8 +17,7 @@ class VehicleController extends Controller
         $plat = Vehicle::normalize($q);   // pencarian plat tidak peka spasi dan huruf besar-kecil
 
         $vehicles = Vehicle::query()
-            ->when($this->modulTransaksiTersedia(),
-                fn ($query) => $query->with('activeTransaction.slot.block'))
+            ->with('activeTransaction.slot.block')
             ->when($q !== '', function ($query) use ($q, $plat) {
                 $query->where(function ($w) use ($q, $plat) {
                     $w->where('owner_name', 'like', "%{$q}%");
@@ -77,13 +74,5 @@ class VehicleController extends Controller
 
         return redirect()->route('vehicles.index')
             ->with('success', "Kendaraan {$vehicle->plate_number} berhasil dihapus.");
-    }
-
-    // SEMENTARA: tabel transaksi milik Anggota 3. Setelah modulnya digabung ke main,
-    // metode ini boleh dihapus dan pemanggilnya disederhanakan.
-    private function modulTransaksiTersedia(): bool
-    {
-        return class_exists(ParkingTransaction::class)
-            && Schema::hasTable('parking_transactions');
     }
 }
