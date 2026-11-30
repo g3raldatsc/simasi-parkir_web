@@ -74,7 +74,7 @@
             @if (app()->isLocal())
                 <div class="demo-box mt-4">
                     <div class="small fw-semibold mb-2">
-                        <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Akun demo (hanya tampil di lingkungan lokal)
+                        <i class="bi"></i>Akun demo (hanya tampil di lingkungan lokal)
                     </div>
                     <div class="d-flex flex-wrap gap-2">
                         <button type="button" class="btn btn-sm btn-outline-primary btn-pill demo-fill"

@@ -73,8 +73,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-body-secondary py-4">
-                            {{ $q !== '' ? 'Tidak ada kendaraan yang cocok.' : 'Belum ada data kendaraan.' }}
+                        <td colspan="5" class="p-0">
+                            @include('partials.empty', [
+                                'icon'  => 'bi-bicycle',
+                                'title' => $q !== '' ? 'Tidak ada kendaraan yang cocok' : 'Belum ada data kendaraan',
+                                'text'  => $q !== '' ? 'Periksa kembali nomor plat atau nama pemilik.' : 'Data kendaraan terbentuk otomatis saat kendaraan pertama kali dicatat masuk.',
+                            ])
                         </td>
                     </tr>
                 @endforelse

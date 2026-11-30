@@ -1,13 +1,17 @@
-/* Gaya peta parkir SIMASI-PARKIR */
+/* Peta parkir SIMASI-PARKIR, versi 2: tampil seperti denah */
 
 .simasi-map {
     --cols: 13;
     --rows: 15;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    gap: 2px;
+    gap: 3px;
     max-width: 640px;
     margin-inline: auto;
+    padding: 10px;
+    background: #e9ebf4;
+    border-radius: 14px;
+    container-type: inline-size;
 }
 
 .sm-cell,
@@ -17,112 +21,104 @@
     justify-content: center;
     min-width: 0;
     overflow: hidden;
-    border-radius: 3px;
     line-height: 1;
-    font-weight: 600;
     user-select: none;
 }
+.sm-cell { aspect-ratio: 1 / 1; border-radius: 4px; }
 
-.sm-cell {
-    aspect-ratio: 1 / 1;
-    font-size: clamp(6px, 1.5vw, 11px);
-}
+/* Jalan menyatu dengan latar peta, tanpa garis pembatas antarsel */
+.sm-road { background: transparent; }
 
-/* Jalan dan dinding */
-.sm-road {
-    background: #fff;
-    border: 1px solid #e9ecef;
-}
+/* Dinding pembatas digambar dengan arsiran, seperti konvensi gambar denah */
 .sm-wall {
-    background: #dee2e6;
+    background: repeating-linear-gradient(135deg, #d3d6e4 0 2px, #e4e6f0 2px 5px);
+    border-radius: 2px;
 }
 
 /* Bangunan berlabel: Pos, Gudang, Gedung */
 .sm-block {
-    background: #ced4da;
-    color: #343a40;
-    border: 1px solid #adb5bd;
-    font-size: clamp(8px, 1.8vw, 13px);
+    color: #474b66;
+    background: #d9dcea;
+    border-radius: 6px;
+    font-size: 12px;
+    font-size: clamp(9px, 2.1cqw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.03em;
 }
 
 /* Gerbang */
 .sm-gate {
-    background: #0d6efd;
     color: #fff;
-    font-size: clamp(10px, 2.2vw, 18px);
+    background: #4338ca;
+    font-size: 16px;
+    font-size: clamp(11px, 3cqw, 18px);
 }
 
-/* Slot */
+/* Slot: petak parkir dengan strip status di bagian atas */
+.sm-slot {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    font-size: clamp(8px, 2.1cqw, 12px);
+    font-weight: 600;
+}
+.sm-slot .sm-b { font-size: 0.78em; opacity: 0.7; }
+.sm-slot .sm-n { font-size: 1.2em; font-weight: 700; }
+
 .sm-available {
-    background: #d1e7dd;
-    color: #0f5132;
-    border: 1px solid #a3cfbb;
+    color: #166534;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px #c9e7d4, inset 0 3px 0 #16a34a;
 }
 .sm-occupied {
-    background: #f8d7da;
-    color: #842029;
-    border: 1px solid #f1aeb5;
+    color: #9f1239;
+    background: #ffe4e6;
+    box-shadow: inset 0 0 0 1px #f9c3cb, inset 0 3px 0 #be123c;
 }
 .sm-inactive {
-    background: repeating-linear-gradient(
-        45deg,
-        #e2e3e5,
-        #e2e3e5 4px,
-        #d3d6d8 4px,
-        #d3d6d8 8px
-    );
-    color: #6c757d;
-    border: 1px solid #c4c8cb;
-}
-.sm-clickable {
-    cursor: pointer;
-}
-.sm-clickable:hover {
-    filter: brightness(0.95);
+    color: #64748b;
+    background: repeating-linear-gradient(45deg, #eceef3 0 4px, #dfe2ea 4px 8px);
+    box-shadow: inset 0 0 0 1px #d0d4de;
 }
 
-/* Rute */
-.sm-road.sm-route {
-    background: #9ec5fe;
-    border-color: #6ea8fe;
+.sm-clickable { cursor: pointer; transition: transform 0.12s; }
+.sm-clickable:hover { transform: translateY(-1px); }
+
+/* Rute: jejak titik di atas jalan */
+.sm-road.sm-route { background: rgba(67, 56, 202, 0.14); }
+.sm-road.sm-route::after {
+    content: "";
+    width: 34%;
+    height: 34%;
+    background: #4338ca;
+    border-radius: 50%;
 }
-.sm-slot.sm-route {
-    box-shadow: inset 0 0 0 2px #0d6efd;
-}
-.sm-gate.sm-route {
-    box-shadow: 0 0 0 2px #9ec5fe;
-}
+.sm-gate.sm-route { box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.3); }
 
 /* Slot yang disorot */
 .sm-selected {
     position: relative;
     z-index: 1;
-    outline: 2px solid #fd7e14;
-    animation: sm-pulse 1.4s infinite;
+    outline: 2px solid #4338ca;
+    outline-offset: 1px;
+    animation: sm-pulse 1.6s ease-in-out infinite;
 }
 @keyframes sm-pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 rgba(253, 126, 20, 0.7);
-    }
-    50% {
-        box-shadow: 0 0 0 4px rgba(253, 126, 20, 0);
-    }
+    0%, 100% { outline-offset: 1px; }
+    50%      { outline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .sm-selected {
-        animation: none;
-    }
+    .sm-selected { animation: none; }
+}
+
+/* Peta sempit: tampilkan nomor slot saja */
+@container (max-width: 420px) {
+    .sm-slot .sm-b { display: none; }
 }
 
 /* Legenda */
-.sm-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    font-size: 0.85rem;
-}
-.sm-swatch {
+.sm-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.85rem; }
+.sm-sw {
     display: inline-block;
     width: 14px;
     height: 14px;
@@ -130,3 +126,9 @@
     vertical-align: -2px;
     border-radius: 3px;
 }
+.sm-sw-free  { background: #fff; box-shadow: inset 0 0 0 1px #c9e7d4, inset 0 3px 0 #16a34a; }
+.sm-sw-busy  { background: #ffe4e6; box-shadow: inset 0 0 0 1px #f9c3cb, inset 0 3px 0 #be123c; }
+.sm-sw-off   { background: repeating-linear-gradient(45deg, #eceef3 0 3px, #dfe2ea 3px 6px); box-shadow: inset 0 0 0 1px #d0d4de; }
+.sm-sw-gate  { background: #4338ca; }
+.sm-sw-bld   { background: #d9dcea; }
+.sm-sw-route { background: rgba(67, 56, 202, 0.2); box-shadow: inset 0 0 0 1px #c7cdfa; }

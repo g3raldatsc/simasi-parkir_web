@@ -116,8 +116,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-body-secondary py-4">
-                            {{ $blokId ? 'Tidak ada kendaraan di blok ini.' : 'Tidak ada kendaraan yang sedang parkir.' }}
+                        <td colspan="7" class="p-0">
+                            @include('partials.empty', [
+                                'icon'  => 'bi-p-square',
+                                'title' => $blokId ? 'Tidak ada kendaraan di blok ini' : 'Area parkir sedang kosong',
+                                'text'  => 'Kendaraan yang dicatat masuk akan tampil di sini.',
+                            ])
                         </td>
                     </tr>
                 @endforelse
