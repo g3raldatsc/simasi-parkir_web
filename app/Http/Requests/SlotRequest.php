@@ -21,7 +21,7 @@ class SlotRequest extends FormRequest
     {
         return [
             'is_active' => ['boolean'],
-            'notes'     => ['nullable', 'string', 'max:255'],
+            'notes' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -29,7 +29,7 @@ class SlotRequest extends FormRequest
     {
         return [
             'is_active.boolean' => 'Status slot tidak valid.',
-            'notes.max'         => 'Catatan maksimal 255 karakter.',
+            'notes.max' => 'Catatan maksimal 255 karakter.',
         ];
     }
 }

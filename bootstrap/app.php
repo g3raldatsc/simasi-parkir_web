@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         'role' => \App\Http\Middleware\EnsureRole::class,
         ]);
 
-        // Pengguna yang sudah login dan membuka /login dialihkan ke dashboard
+        // Pengguna yang udah login dan membuka /login dialihkan ke dashboard
         $middleware->redirectUsersTo('/dashboard');
     })
 

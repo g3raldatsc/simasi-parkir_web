@@ -10,7 +10,7 @@ class VehicleRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;   // pembatasan akses ditangani middleware auth
+        return true;    // pembatasan akses ditangani middleware auth
     }
 
     protected function prepareForValidation(): void
@@ -38,10 +38,10 @@ class VehicleRequest extends FormRequest
     {
         return [
             'plate_number.required' => 'Nomor plat wajib diisi.',
-            'plate_number.max'      => 'Nomor plat maksimal 12 karakter.',
-            'plate_number.regex'    => 'Format nomor plat tidak valid. Contoh yang benar: P1234XL.',
-            'plate_number.unique'   => 'Nomor plat sudah terdaftar.',
-            'owner_name.max'        => 'Nama pemilik maksimal 100 karakter.',
+            'plate_number.max' => 'Nomor plat maksimal 12 karakter.',
+            'plate_number.regex' => 'Format nomor plat tidak valid. Contoh yang benar: P1234XL.',
+            'plate_number.unique' => 'Nomor plat sudah terdaftar.',
+            'owner_name.max' => 'Nama pemilik maksimal 100 karakter.',
         ];
     }
 }

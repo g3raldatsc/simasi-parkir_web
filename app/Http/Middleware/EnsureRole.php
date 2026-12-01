@@ -8,10 +8,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureRole
 {
-    /**
-     * Pemakaian di route: ->middleware('role:admin')
-     * atau beberapa peran: ->middleware('role:admin,petugas')
-     */
+    // Pemakaian di route: ->middleware('role:admin')
+    // atau beberapa peran: ->middleware('role:admin,petugas')
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();

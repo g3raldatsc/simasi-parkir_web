@@ -19,7 +19,7 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        // is_active => true: akun nonaktif otomatis gagal login
+        // is_active => true maksudnya, akun nonaktif otomatis gagal login
         if (Auth::attempt([...$credentials, 'is_active' => true], $request->boolean('remember'))) {
             $request->session()->regenerate();  // cegah session fixation
 

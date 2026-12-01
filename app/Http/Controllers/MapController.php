@@ -15,10 +15,10 @@ class MapController extends Controller
         return view('map.show');
     }
 
-    /**
-     * Data peta untuk peta publik dan peta operasional.
-     * Hanya memuat status slot. Plat nomor dan pemilik TIDAK pernah dikirim.
-     */
+    // Data peta untuk peta publik dan peta operasional.
+    // Hanya memuat status slot. Plat nomor dan pemilik gak pernah dikirim.
+    // Memenuhi permasalahan dar Pak Gama, yang katanya keamanan data.
+
     public function data(): JsonResponse
     {
         $cells = MapCell::orderBy('y')->orderBy('x')->get();
@@ -32,11 +32,11 @@ class MapController extends Controller
 
         $daftarSel = $cells->map(function (MapCell $cell) use ($slots, $terisi, &$ringkasan) {
             $item = [
-                'x'     => $cell->x,
-                'y'     => $cell->y,
-                'type'  => $cell->type,
+                'x' => $cell->x,
+                'y' => $cell->y,
+                'type' => $cell->type,
                 'label' => $cell->label,
-                'slot'  => null,
+                'slot' => null,
             ];
 
             if ($cell->type === 'slot') {
@@ -48,8 +48,8 @@ class MapController extends Controller
                         : ($terisi->has($slot->id) ? 'occupied' : 'available');
 
                     $item['slot'] = [
-                        'id'     => $slot->id,
-                        'code'   => $slot->block->code . '-' . $slot->number,
+                        'id' => $slot->id,
+                        'code' => $slot->block->code . '-' . $slot->number,
                         'status' => $status,
                     ];
 
@@ -62,11 +62,11 @@ class MapController extends Controller
         })->values();
 
         return response()->json([
-            'width'      => $cells->max('x') + 1,
-            'height'     => $cells->max('y') + 1,
-            'summary'    => $ringkasan,
+            'width' => $cells->max('x') + 1,
+            'height' => $cells->max('y') + 1,
+            'summary' => $ringkasan,
             'updated_at' => now()->format('H:i:s'),
-            'cells'      => $daftarSel,
+            'cells' => $daftarSel,
         ]);
     }
 }

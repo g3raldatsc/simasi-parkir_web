@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class MapCell extends Model
 {
-    public $timestamps = false;   // tabel ini tidak punya created_at dan updated_at
+    public $timestamps = false; // tabel ini gak punya created_at dan updated_at
 
     protected $fillable = ['x', 'y', 'type', 'label'];
 

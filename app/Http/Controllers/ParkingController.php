@@ -17,14 +17,12 @@ use Illuminate\Http\Request;
 
 class ParkingController extends Controller
 {
-    // ------------------------------------------------------------------
     //  Daftar kendaraan yang sedang terparkir
-    // ------------------------------------------------------------------
 
     public function index(Request $request): View
     {
         $blokId = $request->integer('blok');
-        $urut   = $request->query('urut', 'terlama');
+        $urut = $request->query('urut', 'terlama');
 
         $aktif = ParkingTransaction::active()
             ->with(['vehicle', 'slot.block', 'entryUser'])
@@ -34,20 +32,20 @@ class ParkingController extends Controller
         // Paling banyak sejumlah slot (58 baris), jadi diurutkan di memori tanpa paginasi
         $aktif = (match ($urut) {
             'terbaru' => $aktif->sortByDesc('entered_at'),
-            'plat'    => $aktif->sortBy(fn ($t) => $t->vehicle->plate_number),
-            'slot'    => $aktif->sortBy(fn ($t) => [$t->slot->block->code, $t->slot->number]),
-            default   => $aktif->sortBy('entered_at'),
+            'plat' => $aktif->sortBy(fn ($t) => $t->vehicle->plate_number),
+            'slot' => $aktif->sortBy(fn ($t) => [$t->slot->block->code, $t->slot->number]),
+            default => $aktif->sortBy('entered_at'),
         })->values();
 
         $menit = $aktif->map(fn ($t) => max(0, (int) floor($t->entered_at->diffInMinutes(now()))));
 
         return view('parking.index', [
-            'aktif'     => $aktif,
+            'aktif' => $aktif,
             'ringkasan' => [
-                'total'      => $aktif->count(),
-                'kosong'     => Slot::available()->count(),
+                'total' => $aktif->count(),
+                'kosong' => Slot::available()->count(),
                 'rata_menit' => $menit->isEmpty() ? null : (int) round($menit->avg()),
-                'terlama'    => $aktif->sortBy('entered_at')->first(),
+                'terlama' => $aktif->sortBy('entered_at')->first(),
             ],
             'perBlok'   => $aktif->groupBy(fn ($t) => $t->slot->block->code)
                                  ->map(fn ($g) => $g->count())
@@ -58,16 +56,14 @@ class ParkingController extends Controller
         ]);
     }
 
-    // ------------------------------------------------------------------
     //  Kendaraan masuk
-    // ------------------------------------------------------------------
 
     // Langkah 1: formulir plat
     public function entryForm(): View
     {
         return view('parking.entry', [
-            'kosong'   => Slot::available()->count(),
-            'total'    => Slot::where('is_active', true)->count(),
+            'kosong' => Slot::available()->count(),
+            'total' => Slot::where('is_active', true)->count(),
             'terakhir' => ParkingTransaction::with(['vehicle', 'slot.block'])
                 ->orderByDesc('entered_at')
                 ->limit(5)
@@ -85,7 +81,7 @@ class ParkingController extends Controller
         );
     }
 
-    // Langkah 3: konfirmasi. Di sinilah transaksi dibuat.
+    // Langkah 3: konfirmasi. Di sini itu baru transaksi dibuat.
     public function storeEntry(EntryRequest $request, RouteFinder $finder): View|RedirectResponse
     {
         $plat   = $request->validated('plate_number');
@@ -118,10 +114,10 @@ class ParkingController extends Controller
                 }
 
                 return ParkingTransaction::create([
-                    'vehicle_id'    => $kendaraan->id,
-                    'slot_id'       => $slot->id,
+                    'vehicle_id' => $kendaraan->id,
+                    'slot_id' => $slot->id,
                     'entry_user_id' => $request->user()->id,
-                    'entered_at'    => now(),
+                    'entered_at' => now(),
                 ]);
             }, 3);   // diulang hingga 3 kali bila terjadi deadlock
         } catch (UniqueConstraintViolationException) {
@@ -149,9 +145,7 @@ class ParkingController extends Controller
             ->with('success', "Kendaraan {$plat} tercatat parkir di slot {$hasil->slot->label}.");
     }
 
-    // ------------------------------------------------------------------
     //  Kendaraan keluar
-    // ------------------------------------------------------------------
 
     // Langkah 1: formulir plat dan daftar kendaraan yang sedang parkir
     public function exitForm(): View
@@ -203,7 +197,7 @@ class ParkingController extends Controller
             }
 
             $aktif->update([
-                'exited_at'    => now(),
+                'exited_at' => now(),
                 'exit_user_id' => $request->user()->id,
             ]);
 
@@ -220,8 +214,6 @@ class ParkingController extends Controller
         return redirect()->route('parking.exit')
             ->with('success', "Kendaraan {$plat} keluar dari slot {$trx->slot->label} setelah parkir {$trx->duration}. Slot {$trx->slot->label} kini kosong.");
     }
-
-    // ------------------------------------------------------------------
 
     private function tampilkanRekomendasi(string $plat, ?int $slotId, RouteFinder $finder): View|RedirectResponse
     {
@@ -240,7 +232,7 @@ class ParkingController extends Controller
                 ->withErrors(['plate_number' => 'Area parkir sedang penuh. Tidak ada slot kosong yang dapat dipakai.']);
         }
 
-        $slot   = null;
+        $slot = null;
         $manual = false;
 
         if ($slotId !== null) {
@@ -257,13 +249,13 @@ class ParkingController extends Controller
         $jalur  = $finder->routeTo($slot);
 
         return view('parking.entry-confirm', [
-            'plat'      => $plat,
-            'slot'      => $slot,
-            'jarak'     => $finder->distanceTo($slot),
-            'jalur'     => $jalur,
+            'plat' => $plat,
+            'slot' => $slot,
+            'jarak' => $finder->distanceTo($slot),
+            'jalur' => $jalur,
             'instruksi' => $finder->instructions($jalur),
-            'manual'    => $manual,
-            'pilihan'   => $pilihan,
+            'manual' => $manual,
+            'pilihan' => $pilihan,
         ]);
     }
 }

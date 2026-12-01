@@ -8,7 +8,7 @@ class LoginRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;    // login boleh dicoba siapa saja
+        return true;    // login boleh dicoba siapa aja
     }
 
     public function rules(): array

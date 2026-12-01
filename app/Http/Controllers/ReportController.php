@@ -16,7 +16,7 @@ class ReportController extends Controller
 
     public function history(HistoryReportRequest $request): View
     {
-        $f     = $request->filters();
+        $f = $request->filters();
         $query = $this->query($f);
 
         $riwayat = (clone $query)
@@ -27,18 +27,18 @@ class ReportController extends Controller
             ->withQueryString();
 
         return view('reports.history', [
-            'riwayat'   => $riwayat,
+            'riwayat' => $riwayat,
             'ringkasan' => $this->ringkasan($query),
-            'f'         => $f,
-            'blocks'    => Block::orderBy('code')->get(),
+            'f' => $f,
+            'blocks' => Block::orderBy('code')->get(),
             // Semua kunci filter disertakan (walau kosong) agar halaman cetak memakai filter yang persis sama
-            'cetakUrl'  => route('reports.history.print', array_map(fn ($v) => $v ?? '', $f)),
+            'cetakUrl' => route('reports.history.print', array_map(fn ($v) => $v ?? '', $f)),
         ]);
     }
 
     public function historyPrint(HistoryReportRequest $request): View
     {
-        $f     = $request->filters();
+        $f = $request->filters();
         $query = $this->query($f);
 
         $rows = (clone $query)
@@ -51,17 +51,15 @@ class ReportController extends Controller
         $blok = $f['block'] ? Block::find($f['block']) : null;
 
         return view('reports.history-print', [
-            'rows'        => $rows->take(self::MAKS_CETAK),
-            'terpotong'   => $rows->count() > self::MAKS_CETAK,
-            'maks'        => self::MAKS_CETAK,
-            'ringkasan'   => $this->ringkasan($query),
-            'f'           => $f,
-            'blokLabel'   => $blok ? "{$blok->code} - {$blok->name}" : 'Semua blok',
+            'rows' => $rows->take(self::MAKS_CETAK),
+            'terpotong' => $rows->count() > self::MAKS_CETAK,
+            'maks' => self::MAKS_CETAK,
+            'ringkasan' => $this->ringkasan($query),
+            'f' => $f,
+            'blokLabel' => $blok ? "{$blok->code} - {$blok->name}" : 'Semua blok',
             'dicetakOleh' => $request->user()->name,
         ]);
     }
-
-    // ------------------------------------------------------------------
 
     // Satu sumber filter untuk halaman laporan dan halaman cetak
     private function query(array $f): Builder
@@ -93,9 +91,9 @@ class ReportController extends Controller
             ->map(fn ($t) => max(0, (int) floor($t->entered_at->diffInMinutes($t->exited_at))));
 
         return [
-            'total'      => $total,
-            'aktif'      => $aktif,
-            'selesai'    => $total - $aktif,
+            'total' => $total,
+            'aktif' => $aktif,
+            'selesai' => $total - $aktif,
             'rata_menit' => $menit->isEmpty() ? null : (int) round($menit->avg()),
         ];
     }

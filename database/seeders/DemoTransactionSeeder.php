@@ -13,7 +13,7 @@ class DemoTransactionSeeder extends Seeder
     public function run(): void
     {
         if (ParkingTransaction::exists()) {
-            return;   // jangan menimpa data yang sudah ada
+            return; // jangan timpa data yang sudah ada
         }
 
         $petugas = User::where('role', User::ROLE_PETUGAS)->orderBy('id')->pluck('id')->all();
@@ -47,12 +47,12 @@ class DemoTransactionSeeder extends Seeder
             $masuk = now()->subDays($hari)->setTime($jam, $menit);
 
             ParkingTransaction::create([
-                'vehicle_id'    => Vehicle::firstOrCreate(['plate_number' => $plat])->id,
-                'slot_id'       => $slot[$label]->id,
+                'vehicle_id' => Vehicle::firstOrCreate(['plate_number' => $plat])->id,
+                'slot_id' => $slot[$label]->id,
                 'entry_user_id' => $petugas[$i % count($petugas)],
-                'exit_user_id'  => $petugas[($i + 1) % count($petugas)],
-                'entered_at'    => $masuk,
-                'exited_at'     => $masuk->copy()->addMinutes($lama),
+                'exit_user_id' => $petugas[($i + 1) % count($petugas)],
+                'entered_at' => $masuk,
+                'exited_at' => $masuk->copy()->addMinutes($lama),
             ]);
         }
 
@@ -69,12 +69,12 @@ class DemoTransactionSeeder extends Seeder
 
         foreach ($aktif as $i => [$plat, $label, $menitLalu]) {
             ParkingTransaction::create([
-                'vehicle_id'    => Vehicle::firstOrCreate(['plate_number' => $plat])->id,
-                'slot_id'       => $slot[$label]->id,
+                'vehicle_id' => Vehicle::firstOrCreate(['plate_number' => $plat])->id,
+                'slot_id' => $slot[$label]->id,
                 'entry_user_id' => $petugas[$i % count($petugas)],
-                'exit_user_id'  => null,
-                'entered_at'    => now()->subMinutes($menitLalu),
-                'exited_at'     => null,
+                'exit_user_id' => null,
+                'entered_at' => now()->subMinutes($menitLalu),
+                'exited_at' => null,
             ]);
         }
     }

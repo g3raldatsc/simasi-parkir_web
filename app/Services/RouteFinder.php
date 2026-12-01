@@ -148,10 +148,10 @@ class RouteFinder
 
         $this->muatDenah();
 
-        $awal      = $this->kunci($this->gerbang['x'], $this->gerbang['y']);
-        $jarak     = [$awal => 0];
-        $induk     = [];
-        $antrean   = new SplQueue();
+        $awal = $this->kunci($this->gerbang['x'], $this->gerbang['y']);
+        $jarak = [$awal => 0];
+        $induk = [];
+        $antrean = new SplQueue();
         $antrean->enqueue($this->gerbang);
 
         while (! $antrean->isEmpty()) {
@@ -161,7 +161,7 @@ class RouteFinder
             foreach (self::ARAH as [$dx, $dy]) {
                 $nx = $cur['x'] + $dx;
                 $ny = $cur['y'] + $dy;
-                $k  = $this->kunci($nx, $ny);
+                $k = $this->kunci($nx, $ny);
 
                 // Di luar denah atau sudah dikunjungi
                 if (! isset($this->grid[$k]) || isset($jarak[$k])) {

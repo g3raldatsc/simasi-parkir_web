@@ -7,7 +7,7 @@
     <div class="col-lg-9">
         <h1 class="h3 mb-1">Peta Parkir Fasilkom Unej</h1>
         <p class="text-body-secondary">
-            Ketersediaan slot diperbarui otomatis setiap 15 detik. Gerbang masuk berada di bagian bawah peta.
+            Ketersediaan slot diperbarui otomatis setiap 15 detik.
         </p>
 
         <div class="row g-3 mb-3 text-center">

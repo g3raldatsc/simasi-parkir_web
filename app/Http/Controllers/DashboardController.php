@@ -15,12 +15,12 @@ class DashboardController extends Controller
         $terisi = ParkingTransaction::active()->count();
 
         $parkir = [
-            'semua'          => Slot::count(),
-            'total'          => $aktif,
-            'terisi'         => $terisi,
-            'kosong'         => Slot::available()->count(),
+            'semua' => Slot::count(),
+            'total' => $aktif,
+            'terisi' => $terisi,
+            'kosong' => Slot::available()->count(),
             'masuk_hari_ini' => ParkingTransaction::whereDate('entered_at', today())->count(),
-            'persen'         => $aktif > 0 ? (int) round($terisi / $aktif * 100) : 0,
+            'persen' => $aktif > 0 ? (int) round($terisi / $aktif * 100) : 0,
         ];
 
         $terbaru = ParkingTransaction::with(['vehicle', 'slot.block'])
@@ -32,9 +32,9 @@ class DashboardController extends Controller
         $pengguna = null;
         if (auth()->user()->isAdmin()) {
             $pengguna = [
-                'total'   => User::count(),
-                'aktif'   => User::where('is_active', true)->count(),
-                'admin'   => User::where('role', User::ROLE_ADMIN)->count(),
+                'total' => User::count(),
+                'aktif' => User::where('is_active', true)->count(),
+                'admin' => User::where('role', User::ROLE_ADMIN)->count(),
                 'petugas' => User::where('role', User::ROLE_PETUGAS)->count(),
             ];
         }

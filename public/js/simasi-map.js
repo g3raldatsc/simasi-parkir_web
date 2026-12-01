@@ -1,5 +1,5 @@
 /**
- * SimasiMap: komponen peta parkir (membutuhkan jQuery dan Bootstrap Icons).
+ * SimasiMap: komponen peta parkir.
  *
  * Pemakaian:
  *   SimasiMap.render('#peta', data, {
@@ -9,7 +9,7 @@
  *       onSlotClick: function (slot, sel) {}         // aksi saat slot diklik (opsional)
  *   });
  *
- * Catatan: bangunan berlabel (Pos, Gudang, Gedung) harus berbentuk persegi panjang
+ * Dibaca: bangunan berlabel (Pos, Gudang, Gedung) harus berbentuk persegi panjang
  * yang menyatu, karena digambar sebagai satu kotak besar.
  */
 (function (window, $) {
@@ -56,8 +56,8 @@
             urutanRute[kunci(t.x, t.y)] = i;
         });
 
-        var elemenRute = [];   // elemen sel menurut urutan rute
-        var bangunan = {};     // label => batas persegi panjang
+        var elemenRute = [];    // elemen sel menurut urutan rute
+        var bangunan = {};  // label => batas persegi panjang
 
         data.cells.forEach(function (c) {
             var $c;

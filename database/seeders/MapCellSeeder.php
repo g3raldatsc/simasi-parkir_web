@@ -11,8 +11,8 @@ class MapCellSeeder extends Seeder
     private const BARIS = 15;
     private const GERBANG_X = 7;
 
-    private const BARIS_SLOT_KIRI  = [2, 4, 6, 8, 10, 12];   // blok A,B,C,E,G,I  (x 0-4)
-    private const BARIS_SLOT_KANAN = [6, 8, 10, 12];    // blok D,F,H,J      (x 8-12)
+    private const BARIS_SLOT_KIRI  = [2, 4, 6, 8, 10, 12];   // blok A,B,C,E,G,I (x 0-4)
+    private const BARIS_SLOT_KANAN = [6, 8, 10, 12];    // blok D,F,H,J (x 8-12)
 
     public function run(): void
     {

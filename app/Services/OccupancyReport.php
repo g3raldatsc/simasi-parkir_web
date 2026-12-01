@@ -8,11 +8,9 @@ use App\Models\Slot;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
-/**
- * Menghitung okupansi tiap blok.
- *  - Kondisi saat ini: dihitung dari slot dan transaksi aktif (status slot tidak disimpan, melainkan diturunkan).
- *  - Pemakaian: transaksi yang masuk pada rentang tanggal tertentu.
- */
+// Menghitung okupansi tiap blok.
+// - Kondisi saat ini: dihitung dari slot dan transaksi aktif (status slot tidak disimpan, melainkan diturunkan).
+// - Pemakaian: transaksi yang masuk pada rentang tanggal tertentu.
 class OccupancyReport
 {
     /**
@@ -47,40 +45,40 @@ class OccupancyReport
             $kosongBlok = min((int) $kosong->get($b->id, 0), $aktif);
             $terisi = $aktif - $kosongBlok;
 
-            $trx   = $periode->get($b->id, collect());
+            $trx = $periode->get($b->id, collect());
             $menit = $trx
                 ->filter(fn ($t) => $t->exited_at !== null)
                 ->map(fn ($t) => max(0, (int) floor($t->entered_at->diffInMinutes($t->exited_at))));
 
             return [
-                'id'          => $b->id,
-                'kode'        => $b->code,
-                'nama'        => $b->name,
-                'total'       => $total,
-                'aktif'       => $aktif,
-                'nonaktif'    => $total - $aktif,
-                'terisi'      => $terisi,
-                'kosong'      => $kosongBlok,
-                'persen'      => $aktif > 0 ? round($terisi / $aktif * 100, 1) : null,
-                'transaksi'   => $trx->count(),
-                'selesai'     => $menit->count(),
+                'id' => $b->id,
+                'kode' => $b->code,
+                'nama' => $b->name,
+                'total' => $total,
+                'aktif' => $aktif,
+                'nonaktif' => $total - $aktif,
+                'terisi' => $terisi,
+                'kosong' => $kosongBlok,
+                'persen' => $aktif > 0 ? round($terisi / $aktif * 100, 1) : null,
+                'transaksi' => $trx->count(),
+                'selesai' => $menit->count(),
                 'total_menit' => (int) $menit->sum(),
-                'rata_menit'  => $menit->isEmpty() ? null : (int) round($menit->avg()),
+                'rata_menit' => $menit->isEmpty() ? null : (int) round($menit->avg()),
             ];
         });
 
-        $aktif   = (int) $rows->sum('aktif');
-        $terisi  = (int) $rows->sum('terisi');
+        $aktif = (int) $rows->sum('aktif');
+        $terisi = (int) $rows->sum('terisi');
         $selesai = (int) $rows->sum('selesai');
 
         $total = [
-            'total'      => (int) $rows->sum('total'),
-            'aktif'      => $aktif,
-            'nonaktif'   => (int) $rows->sum('nonaktif'),
-            'terisi'     => $terisi,
-            'kosong'     => (int) $rows->sum('kosong'),
-            'persen'     => $aktif > 0 ? round($terisi / $aktif * 100, 1) : null,
-            'transaksi'  => (int) $rows->sum('transaksi'),
+            'total' => (int) $rows->sum('total'),
+            'aktif' => $aktif,
+            'nonaktif' => (int) $rows->sum('nonaktif'),
+            'terisi' => $terisi,
+            'kosong' => (int) $rows->sum('kosong'),
+            'persen' => $aktif > 0 ? round($terisi / $aktif * 100, 1) : null,
+            'transaksi' => (int) $rows->sum('transaksi'),
             'rata_menit' => $selesai > 0 ? (int) round($rows->sum('total_menit') / $selesai) : null,
         ];
 

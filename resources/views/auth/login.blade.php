@@ -74,13 +74,13 @@
             @if (app()->isLocal())
                 <div class="demo-box mt-4">
                     <div class="small fw-semibold mb-2">
-                        <i class="bi"></i>Akun demo (hanya tampil di lingkungan lokal)
+                        <i class="bi"></i>Akun Demo
                     </div>
                     <div class="d-flex flex-wrap gap-2">
                         <button type="button" class="btn btn-sm btn-outline-primary btn-pill demo-fill"
-                                data-email="admin@simasi-parkir.test">Isi sebagai Admin</button>
+                                data-email="admin@simasi-parkir.test">Admin</button>
                         <button type="button" class="btn btn-sm btn-outline-primary btn-pill demo-fill"
-                                data-email="petugas1@simasi-parkir.test">Isi sebagai Petugas</button>
+                                data-email="petugas1@simasi-parkir.test">Petugas</button>
                     </div>
                 </div>
             @endif
