@@ -66,7 +66,7 @@
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <x-logo variant="light" :size="30" />
-                <div class="mt-2">Sistem informasi manajemen dan navigasi parkir terpadu<br class="d-none d-md-inline"> Fasilkom Universitas Jember.</div>
+                <div class="mt-2">Sistem Informasi Manajemen dan Navigasi Parkir Terpadu<br class="d-none d-md-inline"> Fasilkom Universitas Jember.</div>
             </div>
             <div class="text-md-end">
                 &copy; {{ date('Y') }} SIMASI-PARKIR<br>

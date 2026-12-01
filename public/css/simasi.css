@@ -2,11 +2,11 @@
    Halo ges. Ini dasar desainnya yak. Mohon disesuaikan hehe :3
 
    SIMASI-PARKIR: sistem desain
-   Dimuat setelah Bootstrap 5.3, sehingga menimpa nilai bawaannya.
+   Dimuat setelah Bootstrap 5.3, sehingga bakal nimpa nilai bawaannya.
    Warna dan ukuran utama semuanya ada di blok :root berikut.
    ========================================================== */
 
-/* 1. Token ----------- */
+/* 1. Token */
 :root,
 [data-bs-theme="light"] {
     color-scheme: light;
@@ -61,14 +61,14 @@
     --bs-focus-ring-color: rgba(67, 56, 202, 0.25);
 }
 
-/* 2. Dasar ----------- */
+/* 2. Dasar */
 body { -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.015em; }
 a { text-underline-offset: 3px; }
 ::selection { background: var(--sp-accent-soft); color: var(--sp-ink); }
 .text-accent { color: var(--sp-accent) !important; }
 
-/* 3. Tombol ---------- */
+/* 3. Tombol */
 .btn { font-weight: 600; }
 .btn-pill { border-radius: 999px; }
 
@@ -120,7 +120,7 @@ a { text-underline-offset: 3px; }
 }
 .btn-icon:hover { background: var(--sp-primary-soft); }
 
-/* 4. Formulir -------- */
+/* 4. Formulir */
 .form-label { font-weight: 600; font-size: 0.875rem; }
 .form-control:focus,
 .form-select:focus {
@@ -137,7 +137,7 @@ a { text-underline-offset: 3px; }
 }
 .input-group-text { background: #fff; color: var(--sp-muted); }
 
-/* 5. Kartu, tabel, lencana -------------------------------- */
+/* 5. Kartu, tabel, lencana */
 .card {
     --bs-card-border-color: var(--sp-border);
     --bs-card-border-radius: var(--sp-radius);
@@ -171,7 +171,7 @@ a { text-underline-offset: 3px; }
 .badge.text-bg-warning   { background-color: var(--sp-accent-soft) !important; color: #92400e !important; }
 .badge.text-bg-info      { background-color: #e0f2fe !important; color: #075985 !important; }
 
-/* 6. Komponen lain --- */
+/* 6. Komponen lain */
 .alert { --bs-alert-border-radius: 12px; font-weight: 500; }
 
 .pagination {
@@ -213,7 +213,7 @@ a { text-underline-offset: 3px; }
     letter-spacing: 0.1em;
 }
 
-/* 7. Merek ----------- */
+/* 7. Merek  */
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; line-height: 1; }
 .brand-mark { display: block; flex-shrink: 0; }
 .brand-word { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; }
@@ -222,7 +222,7 @@ a { text-underline-offset: 3px; }
 .brand-light .brand-word b { color: #fff; }
 .brand-light .brand-word span { color: #a5b4fc; }
 
-/* 8. Halaman publik -- */
+/* 8. Halaman publik */
 .pub-nav {
     background: rgba(255, 255, 255, 0.88);
     -webkit-backdrop-filter: saturate(1.4) blur(10px);
@@ -246,7 +246,7 @@ a { text-underline-offset: 3px; }
     font-size: 0.875rem;
 }
 
-/* 9. Panel (petugas dan admin) ---------------------------- */
+/* 9. Panel (petugas dan admin) */
 .app-shell { display: flex; min-height: 100vh; }
 .app-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .app-content { width: 100%; max-width: 1320px; margin-inline: auto; padding: 1.5rem; }
@@ -352,7 +352,7 @@ a { text-underline-offset: 3px; }
 .page-title { margin: 0; font-size: 1.6rem; font-weight: 800; }
 .page-sub { margin: 0.25rem 0 0; color: var(--sp-muted); }
 
-/* 10. Halaman login -- */
+/* 10. Halaman login */
 .auth-wrap { display: grid; grid-template-columns: 1fr; min-height: 100vh; background: #fff; }
 @media (min-width: 992px) { .auth-wrap { grid-template-columns: 1.05fr 1fr; } }
 
@@ -407,7 +407,7 @@ a { text-underline-offset: 3px; }
     border-radius: 12px;
 }
 
-/* 11. Kendaraan masuk  */
+/* 11. Kendaraan masuk */
 .plate-input {
     font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
     font-weight: 700;
@@ -453,7 +453,7 @@ a { text-underline-offset: 3px; }
     font-weight: 700;
 }
 
-/* 12. Cetak laporan --------------------------------------- */
+/* 12. Cetak laporan */
 .print-body { background: #fff; }
 .print-toolbar {
     position: sticky;
@@ -509,7 +509,7 @@ a { text-underline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
 }
 
-/* 13. Beranda pencarian ----------------------------------- */
+/* 13. Beranda pencarian */
 .home-hero { padding: 0.5rem 0 1.5rem; }
 .home-title {
     max-width: 18ch;
@@ -538,7 +538,7 @@ a { text-underline-offset: 3px; }
 .stat-row { display: flex; gap: 2rem; }
 .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1; }
 
-/* 14. Laporan okupansi ------------------------------------ */
+/* 14. Laporan okupansi */
 .chart-box { position: relative; height: 300px; }
 .occ-bar { min-width: 150px; }
 
@@ -549,7 +549,7 @@ a { text-underline-offset: 3px; }
     .card { box-shadow: none; break-inside: avoid; }
 }
 
-/* 15. Beranda, dashboard, dan kondisi kosong -------------- */
+/* 15. Beranda, dashboard, dan kondisi kosong */
 
 /* Hero beranda */
 .hero {

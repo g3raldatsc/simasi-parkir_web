@@ -30,26 +30,26 @@ class SearchController extends Controller
         // supaya pencarian tidak membocorkan riwayat
         if ($trx === null) {
             return response()->json([
-                'found'   => false,
+                'found' => false,
                 'message' => 'Motor dengan nomor plat tersebut tidak ditemukan di area parkir.',
             ], 200, self::TANPA_CACHE);
         }
 
-        $slot  = $trx->slot;
+        $slot = $trx->slot;
         $jalur = $finder->routeTo($slot);
 
         // Sengaja hanya memuat data slot dan rute: tanpa plat, pemilik, waktu masuk, atau petugas
         return response()->json([
-            'found'        => true,
-            'slot'         => [
-                'id'         => $slot->id,
-                'code'       => $slot->label,
+            'found' => true,
+            'slot' => [
+                'id' => $slot->id,
+                'code' => $slot->label,
                 'block_code' => $slot->block->code,
                 'block_name' => $slot->block->name,
                 'coordinate' => ($slot->mapCell->x + 1) . ', ' . ($slot->mapCell->y + 1),
             ],
-            'distance'     => $finder->distanceTo($slot),
-            'route'        => $jalur,
+            'distance' => $finder->distanceTo($slot),
+            'route' => $jalur,
             'instructions' => $finder->instructions($jalur),
         ], 200, self::TANPA_CACHE);
     }

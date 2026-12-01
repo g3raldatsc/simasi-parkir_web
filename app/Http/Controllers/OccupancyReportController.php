@@ -12,21 +12,21 @@ class OccupancyReportController extends Controller
 {
     public function index(OccupancyReportRequest $request, OccupancyReport $report): View
     {
-        $f    = $request->filters();
+        $f = $request->filters();
         $data = $report->build($f['from'], $f['to']);
         $rows = $data['rows'];
 
         return view('reports.occupancy', [
-            'rows'      => $rows,
-            'total'     => $data['total'],
-            'busiest'   => $data['busiest'],
-            'f'         => $f,
-            'periode'   => $this->labelPeriode($f),
-            'chart'     => [
-                'labels'    => $rows->pluck('kode')->all(),
-                'terisi'    => $rows->pluck('terisi')->all(),
-                'kosong'    => $rows->pluck('kosong')->all(),
-                'nonaktif'  => $rows->pluck('nonaktif')->all(),
+            'rows' => $rows,
+            'total' => $data['total'],
+            'busiest' => $data['busiest'],
+            'f' => $f,
+            'periode' => $this->labelPeriode($f),
+            'chart' => [
+                'labels' => $rows->pluck('kode')->all(),
+                'terisi' => $rows->pluck('terisi')->all(),
+                'kosong' => $rows->pluck('kosong')->all(),
+                'nonaktif' => $rows->pluck('nonaktif')->all(),
                 'transaksi' => $rows->pluck('transaksi')->all(),
             ],
             // Semua kunci filter disertakan (walau kosong) agar ekspor memakai filter yang persis sama
@@ -83,8 +83,6 @@ class OccupancyReportController extends Controller
             'Cache-Control' => 'no-store, private',
         ]);
     }
-
-    // ------------------------------------------------------------------
 
     private function labelPeriode(array $f): string
     {

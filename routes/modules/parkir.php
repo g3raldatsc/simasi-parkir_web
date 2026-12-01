@@ -4,7 +4,7 @@ use App\Http\Controllers\ParkingController;
 use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
-// Modul Alif: kendaraan masuk/keluar, daftar terparkir, laporan riwayat
+// Modul Alif, Gilang: kendaraan masuk/keluar, daftar terparkir, laporan riwayat
 Route::middleware('auth')->group(function () {
 
     Route::prefix('parkir')->name('parking.')->group(function () {

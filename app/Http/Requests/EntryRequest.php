@@ -15,7 +15,7 @@ class EntryRequest extends FormRequest
 
     public function authorize(): bool
     {
-        return true;   // pembatasan akses ditangani middleware auth
+        return true;    // pembatasan akses ditangani middleware auth
     }
 
     protected function prepareForValidation(): void
@@ -66,11 +66,11 @@ class EntryRequest extends FormRequest
     {
         return [
             'plate_number.required' => 'Nomor plat wajib diisi.',
-            'plate_number.max'      => 'Nomor plat maksimal 12 karakter.',
-            'plate_number.regex'    => 'Format nomor plat tidak valid. Contoh yang benar: P1234XL.',
-            'slot_id.required'      => 'Slot parkir wajib dipilih.',
-            'slot_id.integer'       => 'Slot parkir tidak valid.',
-            'slot_id.exists'        => 'Slot yang dipilih tidak ditemukan.',
+            'plate_number.max' => 'Nomor plat maksimal 12 karakter.',
+            'plate_number.regex' => 'Format nomor plat tidak valid. Contoh yang benar: P1234XL.',
+            'slot_id.required' => 'Slot parkir wajib dipilih.',
+            'slot_id.integer' => 'Slot parkir tidak valid.',
+            'slot_id.exists' => 'Slot yang dipilih tidak ditemukan.',
         ];
     }
 }

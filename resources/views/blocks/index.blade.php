@@ -7,8 +7,7 @@
 <div class="card">
     <div class="card-body">
         <p class="text-body-secondary small">
-            Bentuk denah dan posisi slot ditetapkan melalui seeder. Pada halaman ini admin hanya
-            dapat mengubah nama blok.
+            Bentuk denah dan posisi slot ditetapkan melalui seeder. Admin hanya dapat mengubah nama blok.
         </p>
 
         <div class="table-responsive">

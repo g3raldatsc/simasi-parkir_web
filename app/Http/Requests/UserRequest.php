@@ -21,7 +21,7 @@ class UserRequest extends FormRequest
 
     public function rules(): array
     {
-        $user = $this->route('user');   // null saat menambah, objek User saat mengubah
+        $user = $this->route('user');   // null saat menambah, objek User saat mengubahh
 
         return [
             'name' => ['required', 'string', 'max:255'],

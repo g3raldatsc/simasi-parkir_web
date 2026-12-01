@@ -9,7 +9,7 @@ class SearchPlateRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;   // pencarian terbuka untuk umum
+        return true;    // pencarian terbuka untuk umum
     }
 
     protected function prepareForValidation(): void
@@ -31,8 +31,8 @@ class SearchPlateRequest extends FormRequest
     {
         return [
             'plat.required' => 'Nomor plat wajib diisi.',
-            'plat.max'      => 'Nomor plat maksimal 12 karakter.',
-            'plat.regex'    => 'Format nomor plat tidak valid. Contoh yang benar: B1234CD.',
+            'plat.max' => 'Nomor plat maksimal 12 karakter.',
+            'plat.regex' => 'Format nomor plat tidak valid. Contoh yang benar: B1234CD.',
         ];
     }
 }
